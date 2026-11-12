@@ -36,3 +36,7 @@ build/
 .env
 .env.*
 !.env.example
+
+# Configurações locais do Spring Boot
+application-local.properties
+application-dev.properties
