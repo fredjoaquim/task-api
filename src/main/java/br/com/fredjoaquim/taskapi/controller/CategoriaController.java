@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import br.com.fredjoaquim.taskapi.model.Task;
 import java.util.List;
+import br.com.fredjoaquim.taskapi.dto.CategoriaRequest;
 
 @RestController
 @RequestMapping("/categorias")
@@ -18,7 +19,9 @@ public class CategoriaController {
     }
 
     @PostMapping
-    public Categoria criar (@Valid @RequestBody Categoria categoria) {
+    public Categoria criar (@Valid @RequestBody CategoriaRequest request) {
+        Categoria categoria = new Categoria();
+        categoria.setNome(request.nome());
         return categoriaService.criar(categoria);
     }
 
