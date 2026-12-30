@@ -1,9 +1,6 @@
 package br.com.fredjoaquim.taskapi.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
@@ -18,6 +15,19 @@ public class Task {
 
     private String descricao;
     private boolean concluida;
+
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
+
+    private Categoria categoria;
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
+    }
 
     public Long getId() {
         return id;
@@ -50,4 +60,5 @@ public class Task {
     public void setConcluida(boolean concluida) {
         this.concluida = concluida;
     }
+
 }
