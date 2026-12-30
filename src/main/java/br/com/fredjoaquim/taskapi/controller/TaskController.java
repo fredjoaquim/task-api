@@ -5,6 +5,8 @@ import br.com.fredjoaquim.taskapi.service.TaskService;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 import java.util.List;
+import br.com.fredjoaquim.taskapi.dto.TaskRequest;
+import br.com.fredjoaquim.taskapi.model.Categoria;
 
 @RestController
 @RequestMapping("/tarefas")
@@ -17,7 +19,18 @@ public class TaskController {
     }
 
     @PostMapping
-    public Task criar(@Valid @RequestBody Task tarefa) {
+    public Task criar(@Valid @RequestBody TaskRequest request) {
+        Task tarefa = new Task();
+        tarefa.setTitulo(request.titulo());
+        tarefa.setDescricao(request.descricao());
+        tarefa.setConcluida(Boolean.TRUE.equals(request.concluida()));
+
+        if (request.categoriaId() != null) {
+            Categoria categoria = new Categoria();
+            categoria.setId(request.categoriaId());
+            tarefa.setCategoria(categoria);
+        }
+
         return taskService.criar(tarefa);
     }
 
