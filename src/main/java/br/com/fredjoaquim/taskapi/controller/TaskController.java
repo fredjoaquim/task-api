@@ -20,6 +20,15 @@ public class TaskController {
 
     @PostMapping
     public Task criar(@Valid @RequestBody TaskRequest request) {
+        return taskService.criar(paraTask(request));
+    }
+
+    @PutMapping("/{id}")
+    public Task atualizarTarefa(@PathVariable Long id, @Valid @RequestBody TaskRequest request) {
+        return taskService.atualizarTarefa(id, paraTask(request));
+    }
+
+    private Task paraTask(TaskRequest request) {
         Task tarefa = new Task();
         tarefa.setTitulo(request.titulo());
         tarefa.setDescricao(request.descricao());
@@ -31,7 +40,7 @@ public class TaskController {
             tarefa.setCategoria(categoria);
         }
 
-        return taskService.criar(tarefa);
+        return tarefa;
     }
 
     @GetMapping
@@ -43,12 +52,7 @@ public class TaskController {
     public Task buscarPorId(@PathVariable Long id) {
         return taskService.buscarPorId(id);
     }
-
-    @PutMapping("/{id}")
-    public Task atualizarTarefa(@PathVariable Long id, @Valid @RequestBody Task tarefa) {
-        return taskService.atualizarTarefa(id, tarefa);
-    }
-
+    
     @DeleteMapping("/{id}")
     public void excluir(@PathVariable Long id) {
         taskService.excluir(id);

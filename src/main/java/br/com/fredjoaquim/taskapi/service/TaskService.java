@@ -25,28 +25,7 @@ public class TaskService {
 
     @Transactional
     public Task criar(Task tarefa) {
-        if (tarefa.getCategoria() != null) {
-            //aqui sabemos se existe um objeto Categoria
-
-            Long categoriaId = tarefa.getCategoria().getId();
-
-            if (categoriaId == null) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST,
-                        "O ID da categoria é obrigatório"
-                );
-            }
-
-            Categoria categoria = categoriaRepository.findById(categoriaId)
-                    .orElseThrow(() -> new ResponseStatusException(
-                            HttpStatus.NOT_FOUND,
-                            "Categoria não encontrada"
-                    ));
-
-            tarefa.setCategoria(categoria);
-
-        }
-
+        validarCategoria(tarefa);
         return taskRepository.save(tarefa);
     }
 
@@ -66,6 +45,7 @@ public class TaskService {
 
     public Task atualizarTarefa(Long id, Task tarefa) {
         buscarPorId(id);
+        validarCategoria(tarefa);
         tarefa.setId(id);
         return taskRepository.save(tarefa);
     }
@@ -74,4 +54,19 @@ public class TaskService {
         buscarPorId(id);
         taskRepository.deleteById(id);
     }
+
+    private void validarCategoria(Task tarefa) {
+        if (tarefa.getCategoria() == null) {
+            return;
+        }
+
+        Categoria categoria = categoriaRepository.findById(tarefa.getCategoria().getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Categoria não encontrada"
+                ));
+
+        tarefa.setCategoria(categoria);
+    }
+
 }
